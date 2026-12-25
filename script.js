@@ -1,3 +1,21 @@
+const CHANNEL = 'sawgamesstudio';
+const POST_IDS = {
+    https://t.me/sawgamesstudio/541,
+    https://t.me/sawgamesstudio/537,
+    https://t.me/sawgamesstudio/534,
+    https://t.me/sawgamesstudio/533
+};
+
+const container = document.getElementById('tg');
+POST_IDS.forEach(id => {
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://telegram.org';
+  script.setAttribute('data-telegram-post', `${CHANNEL}/${id}`);
+  script.setAttribute('data-width', '100%');
+  container.appendChild(script);
+});
+
 const canvas = document.getElementById('canvas1');
 const validCodes = {
     'код1': pashalka1,
