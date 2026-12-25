@@ -73,7 +73,8 @@
                 
             </aside>
             <main class="content">
-                <center><h1>ДОБРО ПОЖАЛОВАТЬ</h1></center>
+                <img height="600vh" src="images/1384912438.svg" alt="тут была ёлка">
+                <a href="#" id="box"><img width="20%" src="images/Picsart_26-12-25_21-09-28-549.png" alt=""></a>
             </main>
         </div>
         
@@ -81,3 +82,100 @@
 
     </body>
 </html>
+<script>
+  const box = document.getElementById('box');
+  const colors = ['#ff4757', '#ffa502', '#1e90ff', '#a55eea', '#ff6b81', '#eccc68', '#00d2d3'];
+
+  box.addEventListener('click', (event) => {
+    event.preventDefault();
+
+    const ball = document.createElement('div');
+    ball.className = 'ornament';
+    ball.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+    const boxRect = box.getBoundingClientRect();
+    const startX = boxRect.left + boxRect.width / 2 - 18;
+    const startY = boxRect.top + 30;
+
+    ball.style.left = `${startX}px`;
+    ball.style.top = `${startY}px`;
+    document.body.appendChild(ball);
+
+    const randomOffsetX = (Math.random() - 0.5) * 90;
+
+    requestAnimationFrame(() => {
+      ball.style.transform = `translate(${randomOffsetX}px, -85px)`;
+    });
+
+    makeDraggable(ball);
+  });
+
+  function makeDraggable(el) {
+    let isDragging = false;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    el.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      el.setPointerCapture(e.pointerId);
+
+      const rect = el.getBoundingClientRect();
+      el.style.transform = 'none';
+      el.style.left = `${rect.left}px`;
+      el.style.top = `${rect.top}px`;
+
+      offsetX = e.clientX - rect.left;
+      offsetY = e.clientY - rect.top;
+
+      el.classList.add('dragging');
+    });
+
+    el.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      el.style.left = `${e.clientX - offsetX}px`;
+      el.style.top = `${e.clientY - offsetY}px`;
+    });
+
+    el.addEventListener('pointerup', (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      el.releasePointerCapture(e.pointerId);
+      el.classList.remove('dragging');
+      el.style.zIndex = 20;
+    });
+  }
+</script>
+<style>
+     /* --- ЁЛОЧНЫЙ ШАРИК --- */
+  .ornament {
+    position: fixed; /* позиционируем относительно окна для удобного перетаскивания */
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: grab;
+    touch-action: none; /* важно для сенсорных экранов */
+    z-index: 5;
+    box-shadow: inset -6px -6px 12px rgba(0, 0, 0, 0.25), 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Петелька сверху шарика */
+  .ornament::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 6px;
+    background: #ffd32a;
+    border-radius: 2px;
+  }
+
+  .ornament.dragging {
+    cursor: grabbing;
+    transition: none; /* отключаем плавность во время перетаскивания, чтобы не отставал от курсора */
+    transform: scale(1.15);
+    z-index: 100;
+  }
+</style>
