@@ -375,9 +375,11 @@ img{
 }
 .swiper-button-prev{
 left: 1em;
+z-index: 50;
 }
 .swiper-button-next{
 right: 1em;
+z-index: 50;
 }
 .swiper button:hover{
     background-color: rgba(255, 255, 255, 0.6);
