@@ -73,7 +73,38 @@
                 
             </aside>
             <main class="content">
-                <div id="tg"></div>
+                <div id="tg-feed" style="max-width: 600px; display: grid; gap: 16px; font-family: sans-serif;"></div>
+
+<script>
+const WORKER_URL = 'https://small-firefly-062e.golovin-po.workers.dev/';
+const CHANNEL = 'sawgamesstudio'; // имя вашего публичного канала
+
+async function loadFeed() {
+  const container = document.getElementById('tg-feed');
+  try {
+    const res = await fetch(`${WORKER_URL}/?channel=${CHANNEL}`);
+    const posts = await res.json();
+
+    container.innerHTML = posts.map(post => {
+      const dateStr = post.date ? new Date(post.date).toLocaleDateString('ru-RU') : '';
+      return `
+        <article style="border: 1px solid #e0e0e0; border-radius: 12px; padding: 16px;">
+          ${post.photo ? `<img src="${post.photo}" alt="" style="width: 100%; border-radius: 8px; margin-bottom: 12px;">` : ''}
+          <div style="line-height: 1.5; margin-bottom: 12px;">${post.text}</div>
+          <a href="https://t.me{post.id}" target="_blank" style="font-size: 13px; color: #888; text-decoration: none;">
+            ${dateStr} · Открыть в Telegram ↗
+          </a>
+        </article>
+      `;
+    }).join('');
+  } catch (e) {
+    container.innerHTML = '<p>Не удалось загрузить ленту.</p>';
+  }
+}
+
+loadFeed();
+</script>
+
             </main>
         </div>
         
